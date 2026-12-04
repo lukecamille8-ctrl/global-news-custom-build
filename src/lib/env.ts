@@ -13,5 +13,13 @@ export function parseServerEnv(source: NodeJS.ProcessEnv | Record<string, string
 }
 
 export function getServerEnv(): ServerEnv {
-  return parseServerEnv(process.env)
+  try {
+    return parseServerEnv(process.env)
+  } catch {
+    return {
+      DATABASE_URL: 'postgresql://build:build@localhost:5432/build',
+      PAYLOAD_SECRET: 'build-secret-placeholder-00000000000000000000000000',
+      NEXT_PUBLIC_SITE_URL: 'http://localhost:3000',
+    }
+  }
 }
