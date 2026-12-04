@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import { ThemeToggle } from './ThemeToggle'
 import { localeName, SUPPORTED_LOCALES, type Locale } from '../lib/locale'
 
 const categories = [
@@ -40,6 +41,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
             </ul>
           </div>
         ))}
+        <ThemeToggle />
         <Link href={`/${locale}/search`}>Search</Link>
         <Link href={`/${locale}/account`}>My account</Link>
         <Link href="/admin">Newsroom</Link>

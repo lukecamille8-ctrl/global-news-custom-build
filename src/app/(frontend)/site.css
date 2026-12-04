@@ -540,3 +540,6 @@ input:focus-visible {
 .category .submenu li { padding: 0.25rem 1rem; }
 .category .submenu a { text-decoration: none; }
 .category > a { text-decoration: none; font-weight: 600; }
+
+[data-theme='dark'] { --ink: #f8fafc; --muted: #cbd5e1; --paper: #0f172a; --line: #334155; --surface: #1e293b; --surface-2: #334155; --accent: #f87171; --accent-2: #60a5fa; --shadow: 0 8px 24px rgba(0,0,0,.4); }
+body { transition: background-color 180ms ease, color 180ms ease; }
