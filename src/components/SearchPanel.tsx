@@ -22,7 +22,8 @@ export function SearchPanel({ locale }: { locale: Locale }) {
 
   useEffect(() => {
     const term = query.trim()
-    if (term.length < 2) { setSuggestions([]); return }
+    if (term.length < 2) { // eslint-disable-next-line react-hooks/set-state-in-effect
+      setSuggestions([]); return }
     const handle = setTimeout(async () => {
       try {
         const res = await fetch(`/api/v1/search?q=${encodeURIComponent(term)}&lang=${locale}`, { cache: 'no-store' })

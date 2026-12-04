@@ -1,7 +1,7 @@
 'use client'
 import { useEffect, useState } from 'react'
 export default function AnalyticsPage() {
-  const [data, setData] = useState<any>(null)
+  const [data, setData] = useState<Record<string, unknown> | null>(null)
   useEffect(() => { fetch('/api/v1/analytics').then((r) => r.json()).then(setData) }, [])
   return (
     <main style={{ padding: '2rem' }}>

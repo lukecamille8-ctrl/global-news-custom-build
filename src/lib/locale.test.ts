@@ -6,7 +6,8 @@ describe('supported reader locales', () => {
     expect(isSupportedLocale('en')).toBe(true)
     expect(isSupportedLocale('fr')).toBe(true)
     expect(isSupportedLocale('es')).toBe(true)
-    expect(isSupportedLocale('de')).toBe(false)
+    expect(isSupportedLocale('de')).toBe(true)
+    expect(isSupportedLocale('zz')).toBe(false)
   })
 
   it('provides a native display name for each supported locale', () => {

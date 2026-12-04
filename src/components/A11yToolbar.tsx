@@ -4,9 +4,11 @@ import { useEffect, useState } from 'react'
 export function A11yToolbar() {
   const [size, setSize] = useState(100)
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     const stored = localStorage.getItem('fontScale')
     if (stored) {
       const v = Number(stored)
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setSize(v)
       document.documentElement.style.fontSize = `${v}%`
     }

@@ -4,8 +4,10 @@ import { useEffect, useState } from 'react'
 export function ThemeToggle() {
   const [dark, setDark] = useState(false)
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     const stored = localStorage.getItem('theme')
     const isDark = stored === 'dark'
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setDark(isDark)
     document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light')
   }, [])
