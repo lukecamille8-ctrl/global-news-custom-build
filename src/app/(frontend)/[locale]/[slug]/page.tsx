@@ -207,7 +207,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             </section>
           ) : null}
         </article>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLD }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: new URL(`/${locale}`, siteURL).toString() }, { '@type': 'ListItem', position: 2, name: article.headline, item: new URL(`/${locale}/${article.slug}`, siteURL).toString() }] }) }} />
       </main>
       <SiteFooter locale={locale} />
     </>
