@@ -4,7 +4,7 @@ import { NewsHome } from '../../../components/NewsHome'
 import { SiteFooter } from '../../../components/SiteFooter'
 import { SiteHeader } from '../../../components/SiteHeader'
 import { getPublishedArticles, getPublishedSections } from '../../../lib/content'
-import { isSupportedLocale, localeName } from '../../../lib/locale'
+import { isSupportedLocale, localeName, SUPPORTED_LOCALES } from '../../../lib/locale'
 import { getServerEnv } from '../../../lib/env'
 
 export const revalidate = 60
@@ -21,11 +21,7 @@ export async function generateMetadata({ params }: LocalePageProps): Promise<Met
     title: `${localeName(locale)} edition`,
     alternates: {
       canonical: new URL(`/${locale}`, siteURL).toString(),
-      languages: {
-        en: new URL('/en', siteURL).toString(),
-        fr: new URL('/fr', siteURL).toString(),
-        es: new URL('/es', siteURL).toString(),
-      },
+      languages: Object.fromEntries(SUPPORTED_LOCALES.map((l) => [l, new URL(`/${l}`, siteURL).toString()])),
     },
   }
 }
