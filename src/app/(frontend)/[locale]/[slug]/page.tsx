@@ -2,8 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
-import { getPublishedArticle, getTranslationLinks } from '../../../../lib/content'
-import { getActivePollsForArticle } from '../../../../lib/content'
+import { getPublishedArticle, getTranslationLinks, getActivePollsForArticle, getArticlesInSection } from '../../../../lib/content'
 import { isSupportedLocale, localeName } from '../../../../lib/locale'
 import { getServerEnv } from '../../../../lib/env'
 import { SiteFooter } from '../../../../components/SiteFooter'
@@ -92,6 +91,10 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     : null
   const translations = group ? await getTranslationLinks(group.id, locale) : []
   const polls = await getActivePollsForArticle(article.id)
+  const sectionID = Array.isArray(article.sections) && article.sections.length
+    ? (typeof article.sections[0] === 'object' ? article.sections[0].id : article.sections[0])
+    : null
+  const related = sectionID ? (await getArticlesInSection(locale, Number(sectionID))).filter((a) => a.id !== article.id).slice(0, 4) : []
   const readingMinutes = Math.max(1, Math.ceil(article.body.trim().split(/\s+/).length / 200))
   const articleUrl = new URL(`/${locale}/${article.slug}`, siteURL).toString()
   const structuredData = {
@@ -191,7 +194,18 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               ))}
             </nav>
           ) : null}
-          <ArticleEngagement articleID={article.id} locale={locale} pollIDs={polls.map((poll) => poll.id)} />
+          {related.length ? (
+            <section className="related-stories" aria-labelledby="related-heading">
+              <h2 id="related-heading">Related stories</h2>
+              <ul>
+                {related.map((r) => (
+                  <li key={r.id}>
+                    <Link href={`/${locale}/${r.slug}`}>{r.headline}</Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
         </article>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLD }} />
       </main>
