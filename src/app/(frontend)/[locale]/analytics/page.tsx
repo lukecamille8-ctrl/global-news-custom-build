@@ -7,7 +7,7 @@ export default function AnalyticsPage() {
     <main style={{ padding: '2rem' }}>
       <h1>Analytics</h1>
       <p>Total events: {data?.total ?? 0}</p>
-      <pre style={{ maxHeight: 400, overflow: 'auto' }}>{JSON.stringify(data?.events, null, 2)}</pre>
+      <pre style={{ maxHeight: 400, overflow: 'auto' }}>{JSON.stringify(data?.events)}</pre>
     </main>
   )
 }
