@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { ThemeToggle } from './ThemeToggle'
+import { A11yToolbar } from './A11yToolbar'
 import { localeName, SUPPORTED_LOCALES, type Locale } from '../lib/locale'
 
 const categories = [
@@ -41,6 +42,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
             </ul>
           </div>
         ))}
+        <A11yToolbar />
         <ThemeToggle />
         <Link href={`/${locale}/search`}>Search</Link>
         <Link href={`/${locale}/account`}>My account</Link>
