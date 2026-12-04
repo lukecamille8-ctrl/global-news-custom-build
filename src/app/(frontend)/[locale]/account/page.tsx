@@ -1,6 +1,8 @@
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { BookmarkList } from '@/components/BookmarkList'
+import { EmailAlerts } from '@/components/EmailAlerts'
+import { SavedSearches } from '@/components/SavedSearches'
 import { ReaderPanel } from '@/components/ReaderPanel'
 import { SiteFooter } from '@/components/SiteFooter'
 import { SiteHeader } from '@/components/SiteHeader'
@@ -26,6 +28,8 @@ export default async function AccountPage({ params }: AccountPageProps) {
       <SiteHeader locale={locale} />
       <main className="listing-shell" lang={locale}>
         <ReaderPanel locale={locale} />
+        <EmailAlerts />
+        <SavedSearches />
         <BookmarkList locale={locale} />
       </main>
       <SiteFooter locale={locale} />
