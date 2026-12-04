@@ -1,13 +1,12 @@
 'use client'
 import { useEffect, useState } from 'react'
 export default function AnalyticsPage() {
-  const [data, setData] = useState<Record<string, unknown> | null>(null)
-  useEffect(() => { fetch('/api/v1/analytics').then((r) => r.json()).then(setData) }, [])
+  const [text, setText] = useState('')
+  useEffect(() => { fetch('/api/v1/analytics').then((r) => r.json()).then((d) => setText(JSON.stringify(d))) }, [])
   return (
     <main style={{ padding: '2rem' }}>
       <h1>Analytics</h1>
-      <p>Total events: {data?.total ?? 0}</p>
-      <pre style={{ maxHeight: 400, overflow: 'auto' }}>{JSON.stringify(data?.events, null, 2)}</pre>
+      <pre style={{ maxHeight: 400, overflow: 'auto' }}>{text}</pre>
     </main>
   )
 }
