@@ -1,8 +1,6 @@
-# Global News Platform — Custom-Build Foundation
+# Global News Platform
 
-This is the **WordPress-free foundation package** for the custom global news platform.
-
-It is an architecture and engineering hand-off kit, not a claim that a production website has already been installed or deployed. The previous `global-news-platform-starter` package is a WordPress build and must **not** be used for this project.
+This repository is the custom, WordPress-free implementation of the global news platform. The reader-facing application is original Next.js code; Payload is used as a code-first editorial engine, not as a prebuilt site or theme.
 
 ## Chosen direction
 
@@ -20,43 +18,18 @@ The initial product is a **modular monolith**, not a fleet of microservices. Thi
 
 Do not run `docker compose up` from the old `global-news-platform-starter` folder. It contains WordPress and is superseded by this architecture.
 
-## First action: inspect this PC
+## Local development
 
-No assumptions are made about the operating system or installed software. Run the appropriate read-only diagnostic:
+Requirements: Node.js `26.13.1` or newer in the 26.x line, npm, Git and Docker Compose. On Windows, keep Node 26 scoped to this project or use a runtime manager; do not replace machine-wide Node just for this repository.
 
-- Windows: `scripts/doctor.ps1` in PowerShell.
-- macOS/Linux: `bash scripts/doctor.sh` in Terminal.
+1. Copy `.env.example` to `.env.local` and `.env.db.example` to `.env.db`. Keep both files private and use local-only values.
+2. Start PostgreSQL: `npm run db:up`.
+3. Install dependencies: `npm ci`.
+4. Start the custom site and newsroom: `npm run dev`.
+5. Open `http://localhost:3000` for the reader site, `http://localhost:3000/admin` for Payload, and `http://localhost:3000/api/health` for the database-backed health check.
 
-The scripts only inspect versions, available commands, memory and disk space. They do not install, modify, delete, or deploy anything.
+The initial newsroom account can only be created while the users collection is empty. The admin and API routes are explicitly `private, no-store`; do not add them to a shared CDN cache.
 
-For Windows PowerShell, from this extracted folder:
+Useful checks: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`. The local PostgreSQL service uses a named volume. `npm run db:down` stops it without deleting data; never use `docker compose down -v` casually.
 
-```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-.\scripts\doctor.ps1
-```
-
-For macOS/Linux:
-
-```bash
-bash ./scripts/doctor.sh
-```
-
-Copy the complete output into the chat. The next instructions will be tailored to the detected OS and installed versions; do not install anything blindly.
-
-## Read in this order
-
-1. `AGENTS.md` — rules for every coding agent.
-2. `docs/ARCHITECTURE.md` — the selected architecture and its rationale.
-3. `docs/DECISIONS.md` — alternatives considered and decisions made.
-4. `docs/ROADMAP.md` — implementation milestones and acceptance checks.
-5. `docs/OPERATIONS.md` — data safety, deployment and production boundaries.
-
-## Initial development targets
-
-- Local CMS/admin route: `/admin`.
-- Local public site: `/`.
-- Local PostgreSQL: `localhost:5432` (only after the database container is configured and started).
-- No Cloudflare account, paid service, public domain, or production credential is required for local development.
-
-The exact setup commands and application scaffold will be chosen after the PC diagnostic, using the compatible stable package versions recorded in `docs/ARCHITECTURE.md` and a committed lockfile.
+No cloud resource, paid service, public domain, production credential or deployment is part of local development. Read `AGENTS.md` and `docs/` before making architectural changes.

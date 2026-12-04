@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 40" width="200" height="40">
+  <rect width="200" height="40" rx="6" fill="#111827"/>
+  <text x="100" y="26" font-family="Georgia, serif" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="2">WORLD DESK</text>
+  <circle cx="14" cy="20" r="6" fill="#dc2626"/>
+</svg>
