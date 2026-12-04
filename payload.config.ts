@@ -18,6 +18,7 @@ import { RateLimits } from './src/collections/RateLimits'
 import { Readers } from './src/collections/Readers'
 import { processPublishEvent } from './src/jobs/processPublishEvent'
 import { Sections } from './src/collections/Sections'
+import { Series } from './src/collections/Series'
 import { Tags } from './src/collections/Tags'
 import { TranslationGroups } from './src/collections/TranslationGroups'
 import { Users } from './src/collections/Users'
@@ -40,6 +41,7 @@ export default buildConfig({
     Articles,
     Authors,
     Sections,
+    Series,
     Desks,
     Tags,
     TranslationGroups,

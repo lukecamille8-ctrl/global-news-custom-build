@@ -15,6 +15,7 @@ export const Authors: CollectionConfig = {
     delete: () => false,
   },
   fields: [
+    { name: 'verified', type: 'checkbox', defaultValue: false },
     { name: 'name', type: 'text', required: true, maxLength: 120 },
     { name: 'slug', type: 'text', required: true, unique: true, index: true },
     { name: 'bio', type: 'textarea', maxLength: 1200 },
