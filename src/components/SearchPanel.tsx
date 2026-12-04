@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import type { Locale } from '../lib/locale'
 
 type SearchResult = {
@@ -18,6 +18,22 @@ export function SearchPanel({ locale }: { locale: Locale }) {
   const [results, setResults] = useState<SearchResult[]>([])
   const [message, setMessage] = useState('')
   const [loading, setLoading] = useState(false)
+  const [suggestions, setSuggestions] = useState<SearchResult[]>([])
+
+  useEffect(() => {
+    const term = query.trim()
+    if (term.length < 2) { setSuggestions([]); return }
+    const handle = setTimeout(async () => {
+      try {
+        const res = await fetch(`/api/v1/search?q=${encodeURIComponent(term)}&lang=${locale}`, { cache: 'no-store' })
+        if (res.ok) {
+          const r = (await res.json()) as { results?: SearchResult[] }
+          setSuggestions((r.results ?? []).slice(0, 5))
+        }
+      } catch { setSuggestions([]) }
+    }, 250)
+    return () => clearTimeout(handle)
+  }, [query, locale])
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -70,7 +86,14 @@ export function SearchPanel({ locale }: { locale: Locale }) {
           <button type="submit" disabled={loading}>
             {loading ? 'Searching...' : 'Search'}
           </button>
-        </div>
+          </div>
+          {suggestions.length > 0 ? (
+            <ul className="search-suggestions">
+              {suggestions.map((s) => (
+                <li key={s.id}><Link href={`/${locale}/${s.slug}`}>{s.headline}</Link></li>
+              ))}
+            </ul>
+          ) : null}
       </form>
       <p className="search-status" aria-live="polite" role="status">{message}</p>
       <ul className="search-results">
