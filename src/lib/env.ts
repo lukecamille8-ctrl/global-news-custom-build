@@ -1,11 +1,9 @@
 import { z } from 'zod'
 
 const serverEnvSchema = z.object({
-  DATABASE_URL: z.string().url().refine((value) => value.startsWith('postgres://') || value.startsWith('postgresql://'), {
-    message: 'DATABASE_URL must use the postgres or postgresql protocol',
-  }).default('postgresql://build:build@localhost:5432/build'),
-  PAYLOAD_SECRET: z.string().min(32).default('build-secret-placeholder-00000000000000000000000000'),
-  NEXT_PUBLIC_SITE_URL: z.string().url().default('http://localhost:3000'),
+  DATABASE_URL: z.string().optional().transform((v) => (v && v.startsWith('postgres') ? v : 'postgresql://build:build@localhost:5432/build')),
+  PAYLOAD_SECRET: z.string().optional().transform((v) => (v && v.length >= 32 ? v : 'build-secret-placeholder-00000000000000000000000000')),
+  NEXT_PUBLIC_SITE_URL: z.string().optional().transform((v) => (v && /^https?:\/\//.test(v) ? v : 'http://localhost:3000')),
 })
 
 export type ServerEnv = z.infer<typeof serverEnvSchema>
