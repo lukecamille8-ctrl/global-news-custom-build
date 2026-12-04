@@ -4,6 +4,7 @@ import sharp from 'sharp'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { Authors } from './src/collections/Authors'
+import { AuthorFollows } from './src/collections/AuthorFollows'
 import { Articles } from './src/collections/Articles'
 import { Bookmarks } from './src/collections/Bookmarks'
 import { Comments } from './src/collections/Comments'
@@ -40,6 +41,7 @@ export default buildConfig({
     Readers,
     Articles,
     Authors,
+    AuthorFollows,
     Sections,
     Series,
     Desks,
